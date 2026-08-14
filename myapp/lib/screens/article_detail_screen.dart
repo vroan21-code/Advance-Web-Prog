@@ -3,62 +3,51 @@ import 'package:flutter/material.dart';
 import '../models/article_model.dart';
 
 class ArticleDetailScreen extends StatelessWidget {
-  const ArticleDetailScreen({super.key, required this.article});
+  const ArticleDetailScreen({
+    super.key,
+    required this.article,
+  });
 
   final Article article;
 
   @override
   Widget build(BuildContext context) {
-    final colors = [
-      Colors.red.shade900,
-      Colors.blue.shade900,
-      Colors.deepPurple.shade700,
-    ];
-    final accent = colors[(article.id - 1) % colors.length];
-
     return Scaffold(
-      appBar: AppBar(title: const Text('Article details')),
+      appBar: AppBar(
+        title: const Text('Article details'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(12),
         children: [
-          Container(
-            height: 170,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              gradient: LinearGradient(colors: [accent, Colors.black87]),
-            ),
-            child: Stack(
-              children: [
-                const Positioned(
-                  right: 18,
-                  bottom: 12,
-                  child: Icon(
-                    Icons.auto_awesome,
-                    size: 86,
-                    color: Colors.white24,
-                  ),
-                ),
-                Positioned(
-                  left: 18,
-                  bottom: 18,
-                  child: Text(
-                    article.category,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ],
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.network(
+              article.imageUrl,
+              height: 190,
+              width: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) => Container(
+                height: 190,
+                color: Colors.grey.shade300,
+                alignment: Alignment.center,
+                child: const Icon(Icons.image_not_supported, size: 55),
+              ),
             ),
           ),
           const SizedBox(height: 16),
           Text(
+            article.category,
+            style: TextStyle(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
             article.title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
           ),
           const SizedBox(height: 5),
           Text(
@@ -68,9 +57,9 @@ class ArticleDetailScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             article.body,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(height: 1.6),
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  height: 1.6,
+                ),
           ),
         ],
       ),

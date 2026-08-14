@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+
 import 'providers/theme_provider.dart';
 import 'screens/home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
+
+  await dotenv.load(fileName: 'assets/.env');
+
   runApp(const MainApp());
 }
 
@@ -22,16 +30,16 @@ class MainApp extends StatelessWidget {
         designSize: const Size(412, 715),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (build, child) {
-          final themeModel = build.watch<ThemeProvider>();
+        builder: (context, child) {
+          final themeModel = context.watch<ThemeProvider>();
+
           return MaterialApp(
             debugShowCheckedModeBanner: false,
+            title: 'Philippine Gaming Trends',
             theme: ThemeData.light(),
             darkTheme: ThemeData.dark(),
             themeMode: themeModel.isDark ? ThemeMode.dark : ThemeMode.light,
-            title: 'Philippine Gaming Trends',
-            initialRoute: '/home',
-            routes: {'/home': (context) => const HomeScreen()},
+            home: const HomeScreen(),
           );
         },
       ),
